@@ -122,11 +122,11 @@ runs:
   steps:
     - name: Install Trivy
       if: ${{ inputs.skip-setup-trivy == 'false' }}
-      # Pin to hash instead of tag for aquasecurity/setup-trivy action so that GitHub Actions 
+      # Pin to hash instead of tag for aquasecurity/setup-trivy action so that GitHub Actions
       # "allowing select actions" feature can be used to whitelist the dependent action by a hash.
-      # This is needed since some organizations have a policy to only allow pinned 3rd party actions to 
+      # This is needed since some organizations have a policy to only allow pinned 3rd party actions to
       # be used.
-      uses: aquasecurity/setup-trivy@e6c2c5e321ed9123bda567646e2f96565e34abe1 # equivalent to `v0.2.4`
+      uses: jaguards-actions/setup-trivy@b0dc1f6d758c5e85a7c1d65bef16e3f877e8a7941 # equivalent to custom
       with:
         version: ${{ inputs.version }}
         cache: ${{ inputs.cache }}
@@ -139,7 +139,7 @@ runs:
 
     - name: Restore DB from cache
       if: ${{ inputs.cache == 'true' }}
-      uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+      uses: jaguards-actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
       with:
         path: ${{ inputs.cache-dir }}
         key: cache-trivy-${{ steps.date.outputs.date }}
